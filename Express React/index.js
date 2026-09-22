@@ -1,20 +1,24 @@
 import express from "express";
 import cors from "cors";
 import fs from "fs";
-import products from "./Product.json" with {type:"json"};
 const app = express();
 app.use(express.json());
 const PORT = 3000;
 app.use(cors());
 
-app.get('/products', (req, res)=>{
-    const data=fs.readFile('Product.json', 'utf8');
-    const products=JSON.parse(data);
+app.get("/products", (req, res)=>{
+  fs.readFile("product.json", "utf8", (err, data)=>{
+    if(err){
+      return res.status(500).json({error: "Unable to read Product.json"});
+    }
+
+    const products = JSON.parse(data);
     res.json(products);
+  });
 });
 
 app.post('/products', (req, res)=>{
-    fs.readFile('Product.json', 'utf8', (err, data)=>{
+    fs.readFile('product.json', 'utf8', (err, data)=>{
         if(err){
             console.error(err);
             return res.status(500).send('Error reading products');
@@ -22,7 +26,7 @@ app.post('/products', (req, res)=>{
         const products=JSON.parse(data);
         const newProduct=req.body;
         products.push(newProduct);
-        fs.writeFile('Product.json', JSON.stringify(products, null, 2), (err) => {
+        fs.writeFile('product.json', JSON.stringify(products, null, 2), (err) => {
             if(err){
                 console.error(err);
                 res.status(500).send('Error saving product');
@@ -36,7 +40,7 @@ app.post('/products', (req, res)=>{
 
 app.delete('/products/:id', (req, res)=>{
     const productId=req.params.id;
-    fs.readFile('Product.json', 'utf8', (err, data)=>{
+    fs.readFile('product.json', 'utf8', (err, data)=>{
         if(err){
             console.error(err);
             return res.status(500).send('Error reading products');
@@ -47,7 +51,7 @@ app.delete('/products/:id', (req, res)=>{
             return res.status(404).send('Product not found');
         }
         products.splice(index, 1);
-        fs.writeFile('Product.json', JSON.stringify(products, null, 2), (err) => {
+        fs.writeFile('product.json', JSON.stringify(products, null, 2), (err) => {
             if(err){
                 console.error(err);
                 res.status(500).send('Error deleting product');

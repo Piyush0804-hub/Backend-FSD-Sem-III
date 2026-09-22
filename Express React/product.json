@@ -898,5 +898,14 @@
     "brand": "ASUS",
     "rating": 4.9,
     "stock": 52
+  },
+  {
+    "id": "112",
+    "name": "T3 PRO",
+    "price": "23599",
+    "brand": "Xiaomi",
+    "rating": "4.5",
+    "stock": "25",
+    "category": "Phone"
   }
 ]
