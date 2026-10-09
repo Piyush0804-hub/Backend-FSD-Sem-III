@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload File Portal</title>
+</head>
+<body>
+    <h1>Upload File Portal</h1>
+    <input type="file" id="fileInput" />
+    <button onclick="uploadFile()">Upload</button>
+    <script>
+        function uploadFile(){
+            const input=document.getElementById('fileInput');
+            const data=new FormData(); //from data transfer and upload file to server
+            data.append('file',input.files[0]);
+            fetch('/uploads',{
+                method:'POST',
+                body:data
+            }).then(res=>res.text()).then(result=>{
+                alert(result);
+            })
+        }
+    </script>
+</body>
+</html>
